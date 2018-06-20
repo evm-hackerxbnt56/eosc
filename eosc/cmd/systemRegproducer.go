@@ -16,8 +16,6 @@ package cmd
 import (
 	"fmt"
 
-	"os"
-
 	"github.com/eoscanada/eos-go"
 	"github.com/eoscanada/eos-go/ecc"
 	"github.com/eoscanada/eos-go/system"
@@ -27,17 +25,13 @@ import (
 var systemRegisterProducerCmd = &cobra.Command{
 	Use:   "register [account_name] [public_key] [website_url]",
 	Short: "Register account as a block producer",
-	Long:  `Register account as a block producer`,
 	Args:  cobra.ExactArgs(3),
 	Run: func(cmd *cobra.Command, args []string) {
 		api := apiWithWallet()
 
 		accountName := eos.AccountName(args[0])
 		publicKey, err := ecc.NewPublicKey(args[1])
-		if err != nil {
-			fmt.Printf("Error public key, %s\n", err.Error())
-			os.Exit(1)
-		}
+		errorCheck(fmt.Sprintf("%q invalid public key", args[1]), err)
 		websiteURL := args[2]
 
 		pushEOSCActions(api,
